@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Munshi Md. Samsul Huda — Full‑Stack Developer</title>
+  <meta name="description" content="Portfolio of Munshi Md. Samsul Huda — Full‑Stack Developer. Projects, skills, contact and resume." />
+  <style>
+    :root{
+      --bg:#0b0d12;--card:#0f1720;--muted:#98a0b3;--accent:#6ab4ff;--glass:rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:var(--bg);color:#e9eef8}
+    a{color:var(--accent);text-decoration:none}
+
+    /* Top nav */
+    .nav{position:fixed;left:0;right:0;top:12px;display:flex;justify-content:center;gap:12px;z-index:50}
+    .nav-inner{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:8px 14px;border-radius:999px;display:flex;gap:12px;align-items:center;backdrop-filter:blur(6px)}
+    .nav a{padding:8px 10px;border-radius:8px;font-weight:600;color:#dfe7f6}
+    .nav a:hover{background:var(--glass)}
+
+    /* Hero */
+    header{min-height:76vh;display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:80px 5vw}
+    @media(max-width:980px){header{grid-template-columns:1fr;padding:48px 5vw} .right-col{order:-1}}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(106,180,255,0.12),rgba(106,180,255,0.06));color:var(--accent);font-weight:700}
+    h1{font-size:36px;line-height:1.04;margin:14px 0}
+    p.lead{color:var(--muted);max-width:58ch;font-size:16px}
+    .cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:#041022;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dfe7f6}
+
+    /* Right card */
+    .right-col{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:22px;min-height:260px;box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    .meta{display:flex;flex-direction:column;gap:8px}
+    .name{font-weight:800;font-size:20px}
+    .title{color:var(--muted);font-weight:600}
+    .contact-list{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:10px;font-weight:600}
+
+    /* Sections */
+    main{padding:40px 5vw 100px}
+    .container{max-width:1100px;margin:0 auto}
+    h2{font-size:22px;margin-bottom:12px}
+    .muted{color:var(--muted)}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    @media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+    .skill{background:linear-gradient(180deg,rgba(255,255,255,0.016),rgba(255,255,255,0.01));padding:14px;border-radius:10px}
+    .skill h4{margin-bottom:8px}
+    .meter{height:8px;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#9be0ff)}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:980px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.projects{grid-template-columns:1fr}}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .25s}
+    .project:hover{transform:translateY(-8px)}
+    .project .thumb{height:160px;background:linear-gradient(180deg,rgba(0,0,0,0.15),rgba(0,0,0,0.35));display:grid;place-items:center;font-weight:700}
+    .project .body{padding:14px}
+    .project .links{margin-top:12px;display:flex;gap:10px}
+
+    /* About & resume */
+    .about{display:grid;grid-template-columns:1fr 320px;gap:24px}
+    @media(max-width:980px){.about{grid-template-columns:1fr}}
+    .resume-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:10px}
+
+    /* Contact */
+    .contact-form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:rgba(255,255,255,0.02);border:none;padding:12px;border-radius:8px;color:#e9eef8}
+    button[type=submit]{display:inline-block;background:var(--accent);border:none;color:#041022;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+
+    footer{padding:28px 5vw;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* small utilities */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(1,3,8,0.6);z-index:60}
+    .modal.open{display:flex}
+    .modal .panel{width:min(960px,95%);background:#07101a;padding:18px;border-radius:12px}
+
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="themeBtn" class="btn ghost" style="margin-left:8px">Toggle Theme</button>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="container">
+      <div style="display:flex;gap:36px;align-items:center">
+        <div style="flex:1">
+          <span class="eyebrow">Full‑Stack Developer</span>
+          <h1>Munshi Md. Samsul Huda</h1>
+          <p class="lead muted">I build full‑stack web applications with a focus on performance, clean UX, and maintainable code. My stack: <strong>React, Node.js, Express, PostgreSQL</strong>. I enjoy turning ideas into products that solve real problems.</p>
+
+          <div class="cta">
+            <a class="btn" href="#contact">Hire me</a>
+            <a class="btn ghost" href="#projects">See projects</a>
+            <button class="btn ghost" id="copyEmail">Copy email</button>
+          </div>
+
+          <div style="margin-top:14px;color:var(--muted);font-size:14px">Email: <a id="mailto" href="mailto:samsulhudaplabon@gmail.com">samsulhudaplabon@gmail.com</a></div>
+        </div>
+
+        <aside class="right-col" style="width:360px">
+          <div class="meta">
+            <div class="name">Munshi Md. Samsul Huda</div>
+            <div class="title muted">Full‑Stack Developer</div>
+            <div class="contact-list">
+              <span class="chip">Email: samsulhudaplabon@gmail.com</span>
+              <span class="chip">GitHub: github.com/munshismd</span>
+              <span class="chip">LinkedIn: linkedin.com/in/munshi-md-samsul-huda</span>
+            </div>
+
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <a class="btn" href="mailto:samsulhudaplabon@gmail.com">Email me</a>
+              <a class="btn ghost" href="#resume" id="downloadResume">Resume</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="skills" class="container">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill">
+          <h4>Frontend</h4>
+          <div class="muted">React · Redux · TypeScript · HTML · CSS</div>
+          <div style="height:8px;margin-top:10px" class="meter"><i style="width:85%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>Backend</h4>
+          <div class="muted">Node.js · Express · REST · GraphQL</div>
+          <div style="height:8px;margin-top:10px" class="meter"><i style="width:80%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>Databases</h4>
+          <div class="muted">PostgreSQL · MongoDB</div>
+          <div style="height:8px;margin-top:10px" class="meter"><i style="width:78%"></i></div>
+        </div>
+        <div class="skill">
+          <h4>DevOps & Testing</h4>
+          <div class="muted">Docker · CI/CD · Jest · Playwright</div>
+          <div style="height:8px;margin-top:10px" class="meter"><i style="width:68%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <h2>Selected Projects</h2>
+      <div class="projects">
+        <article class="project" data-title="JobBoard — Fullstack" data-desc="A jobs marketplace with filters, auth, and admin panel. Built with React, Node.js and PostgreSQL." data-github="#">
+          <div class="thumb">JobBoard</div>
+          <div class="body">
+            <h3>JobBoard</h3>
+            <p class="muted">Jobs marketplace with search, filters, authentication and employer dashboard.</p>
+            <div class="links">
+              <a class="btn" href="#">Live</a>
+              <a class="btn ghost" href="#">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-title="Foodie — Restaurant App" data-desc="A restaurant ordering SPA with real-time updates and Stripe payments." data-github="#">
+          <div class="thumb">Foodie</div>
+          <div class="body">
+            <h3>Foodie</h3>
+            <p class="muted">Order food online, admin panel for orders, WebSocket notifications.</p>
+            <div class="links">
+              <a class="btn" href="#">Live</a>
+              <a class="btn ghost" href="#">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" data-title="Portfolio CMS" data-desc="Headless CMS + static site generator for fast deploys and simple editing." data-github="#">
+          <div class="thumb">CMS</div>
+          <div class="body">
+            <h3>Portfolio CMS</h3>
+            <p class="muted">Content-managed portfolio with markdown editor and SSG pipeline.</p>
+            <div class="links">
+              <a class="btn" href="#">Live</a>
+              <a class="btn ghost" href="#">Source</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about" class="container" style="margin-top:34px">
+      <h2>About Me</h2>
+      <div class="about">
+        <div>
+          <p class="muted">I’m Plabon — a Full‑Stack Developer who enjoys building user-focused products. I specialize in building scalable web applications, shipping fast MVPs, and improving UX. I have experience working on small teams and freelancing for startups.</p>
+
+          <h3 style="margin-top:18px">Experience</h3>
+          <ul class="muted">
+            <li>Freelance Web Development — React & Node.js (2021–Present)</li>
+            <li>Junior Web Developer — Company X (Internship)</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Education</h3>
+          <div class="muted">B.Sc. in Computer Science And Engineering — (Daffodil International University) — add details later</div>
+        </div>
+
+        <aside>
+          <div class="resume-card">
+            <h4 style="margin:0 0 8px 0">Resume</h4>
+            <div class="muted">Download a PDF resume (placeholder). Replace with your real resume file named <code>resume.pdf</code> in the same folder.</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a class="btn" href="resume.pdf" download>Download</a>
+              <a class="btn ghost" href="#contact">Contact</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="container" style="margin-top:34px">
+      <h2>Contact</h2>
+      <p class="muted">Interested in working together? Send a short message and I’ll reply at <strong>samsulhudaplabon@gmail.com</strong>.</p>
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <input required name="name" placeholder="Your name" />
+        <input required name="email" type="email" placeholder="Your email" />
+        <textarea required name="message" rows="5" placeholder="What would you like to build?"></textarea>
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    © <strong>Munshi Md. Samsul Huda</strong> — Full‑Stack Developer · <span class="muted">Built with ❤️</span>
+  </footer>
+
+  <!-- Project modal -->
+  <div class="modal" id="modal">
+    <div class="panel" id="modalPanel">
+      <button id="modalClose" style="float:right;background:transparent;border:none;color:#9fb7cf;font-size:18px;cursor:pointer">✕</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" class="muted"></p>
+      <div style="margin-top:12px"><a id="modalLive" class="btn" href="#">Live</a> <a id="modalSource" class="btn ghost" href="#">Source</a></div>
+    </div>
+  </div>
+
+  <script>
+    // Copy email button
+    document.getElementById('copyEmail').addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText('samsulhudaplabon@gmail.com'); alert('Email copied to clipboard') }catch(err){ alert('Copy failed — use mailto link') }
+    });
+
+    // Projects: open modal with details
+    document.querySelectorAll('.project').forEach(p=>{
+      p.addEventListener('click', ()=>{
+        const title = p.dataset.title || p.querySelector('h3').innerText;
+        const desc = p.dataset.desc || '';
+        const github = p.dataset.github || '#';
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalDesc').innerText = desc;
+        document.getElementById('modalLive').href = '#';
+        document.getElementById('modalSource').href = github;
+        document.getElementById('modal').classList.add('open');
+      })
+    })
+    document.getElementById('modalClose').addEventListener('click', ()=> document.getElementById('modal').classList.remove('open'))
+    document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') document.getElementById('modal').classList.remove('open') })
+
+    // Simple contact handler (client-side only) — opens mail client with prefilled content
+    function handleContact(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = encodeURIComponent(f.name.value);
+      const email = encodeURIComponent(f.email.value);
+      const msg = encodeURIComponent(f.message.value + '\n\n--\nFrom: ' + name + ' (' + email + ')');
+      const subject = encodeURIComponent('Portfolio inquiry from ' + f.name.value);
+      window.location.href = `mailto:samsulhudaplabon@gmail.com?subject=${subject}&body=${msg}`;
+    }
+
+    // Theme toggle (light contrast)
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', ()=>{
+      if(document.documentElement.style.getPropertyValue('--bg') === '#0b0d12'){
+        document.documentElement.style.setProperty('--bg','#f7fbff');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#55627a');
+        document.documentElement.style.setProperty('--accent','#0b6bff');
+      } else {
+        document.documentElement.style.setProperty('--bg','#0b0d12');
+        document.documentElement.style.setProperty('--card','#0f1720');
+        document.documentElement.style.setProperty('--muted','#98a0b3');
+        document.documentElement.style.setProperty('--accent','#6ab4ff');
+      }
+    })
+
+    // Smooth links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click', e=>{
+      const href = a.getAttribute('href'); if(href === '#') return; e.preventDefault(); document.querySelector(href).scrollIntoView({behavior:'smooth'});
+    }))
+
+  </script>
+</body>
+</html>
